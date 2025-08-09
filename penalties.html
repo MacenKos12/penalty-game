@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Penalty Shootout</title>
+<style>
+  body {
+    text-align: center;
+    font-family: Arial, sans-serif;
+    background: #28a745;
+    color: white;
+  }
+  h1 {
+    margin-top: 20px;
+  }
+  #goal {
+    position: relative;
+    margin: 20px auto;
+    width: 300px;
+    height: 150px;
+    background: #fff;
+    border: 5px solid #000;
+    border-radius: 8px;
+  }
+  .goalkeeper {
+    position: absolute;
+    bottom: 0;
+    width: 60px;
+    height: 60px;
+    background: blue;
+    border-radius: 50%;
+    transition: left 0.3s;
+  }
+  .ball {
+    position: absolute;
+    bottom: -30px;
+    width: 30px;
+    height: 30px;
+    background: white;
+    border-radius: 50%;
+    border: 2px solid black;
+  }
+  button {
+    padding: 15px 25px;
+    margin: 10px;
+    font-size: 18px;
+    background: gold;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+  #message {
+    font-size: 24px;
+    margin-top: 20px;
+    font-weight: bold;
+  }
+</style>
+</head>
+<body>
+
+<h1>⚽ Penalty Shootout ⚽</h1>
+<div id="goal">
+  <div id="keeper" class="goalkeeper"></div>
+  <div id="ball" class="ball"></div>
+</div>
+
+<div>
+  <button onclick="shoot('left')">⬅ Left</button>
+  <button onclick="shoot('center')">⬆ Center</button>
+  <button onclick="shoot('right')">➡ Right</button>
+</div>
+
+<div id="message"></div>
+
+<script>
+  const keeper = document.getElementById('keeper');
+  const ball = document.getElementById('ball');
+  const message = document.getElementById('message');
+
+  function shoot(direction) {
+    // Random keeper direction
+    const directions = ['left', 'center', 'right'];
+    const keeperChoice = directions[Math.floor(Math.random() * directions.length)];
+
+    // Keeper movement
+    if (keeperChoice === 'left') keeper.style.left = '20px';
+    if (keeperChoice === 'center') keeper.style.left = '120px';
+    if (keeperChoice === 'right') keeper.style.left = '220px';
+
+    // Ball movement
+    if (direction === 'left') ball.style.left = '20px';
+    if (direction === 'center') ball.style.left = '135px';
+    if (direction === 'right') ball.style.left = '250px';
+
+    // Decide result
+    setTimeout(() => {
+      if (direction === keeperChoice) {
+        message.textContent = "❌ SAVED! The keeper guessed right!";
+        message.style.color = "red";
+      } else {
+        message.textContent = "✅ GOAL! The crowd goes wild!";
+        message.style.color = "yellow";
+      }
+    }, 300);
+  }
+</script>
+
+</body>
+</html>
